@@ -1,0 +1,910 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0F0F0F;--bg2:#161616;--bg3:#1E1E1E;--bg4:#252525;
+  --pur:#7C3AED;--pur2:#9D5FF5;--pur3:#2D1B69;--pur4:#1A0F3E;
+  --cyn:#22D3EE;--cyn2:#67E8F9;--cyn3:#083344;
+  --txt:#FFFFFF;--txt2:#A0A0B0;--txt3:#6B6B80;
+  --brd:#2A2A3A;--brd2:#3A3A50;
+  --grn:#10B981;--red:#EF4444;--amb:#F59E0B;
+}
+body{font-family:'Inter',sans-serif;background:transparent}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+.shell{background:var(--bg);border-radius:24px;overflow:hidden;min-height:580px;border:1px solid var(--brd)}
+
+.screen{display:none;animation:fadeUp .4s cubic-bezier(.16,1,.3,1)}
+.screen.on{display:flex;flex-direction:column}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── TOP BAR ── */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.5rem;border-bottom:1px solid var(--brd)}
+.logo-mark{display:flex;align-items:center;gap:8px}
+.logo-icon{width:28px;height:28px;background:var(--pur);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:16px;height:16px;fill:#fff}
+.logo-text{font-size:14px;font-weight:700;color:var(--txt);letter-spacing:-.01em}
+.logo-text span{color:var(--cyn)}
+.step-counter{font-size:12px;color:var(--txt3);font-weight:500}
+
+/* ── PROGRESS ── */
+.prog-wrap{padding:.9rem 1.5rem .4rem;background:var(--bg)}
+.prog-labels{display:flex;justify-content:space-between;margin-bottom:.4rem}
+.prog-label{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--txt3);transition:color .3s}
+.prog-label.done{color:var(--pur2)}
+.prog-label.active{color:var(--cyn)}
+.prog-track{height:3px;background:var(--bg3);border-radius:2px;overflow:hidden}
+.prog-fill{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--pur),var(--cyn));transition:width .6s cubic-bezier(.16,1,.3,1)}
+
+/* ── LANDING ── */
+.landing{padding:2.5rem 1.5rem;align-items:center;text-align:center;justify-content:center;min-height:540px;gap:0}
+.landing-badge{display:inline-flex;align-items:center;gap:6px;background:var(--pur4);border:1px solid var(--pur3);color:var(--pur2);font-size:11px;font-weight:600;padding:5px 12px;border-radius:100px;margin-bottom:1.75rem;letter-spacing:.04em}
+.wave-bars{display:flex;align-items:center;gap:2px;height:12px}
+.wave-bar{width:3px;border-radius:2px;background:var(--pur2);animation:wavebar 1s ease-in-out infinite}
+.wave-bar:nth-child(1){height:5px;animation-delay:0s}
+.wave-bar:nth-child(2){height:10px;animation-delay:.15s}
+.wave-bar:nth-child(3){height:7px;animation-delay:.3s}
+.wave-bar:nth-child(4){height:12px;animation-delay:.1s}
+.wave-bar:nth-child(5){height:6px;animation-delay:.25s}
+@keyframes wavebar{0%,100%{transform:scaleY(.5);opacity:.5}50%{transform:scaleY(1);opacity:1}}
+.h1{font-size:clamp(24px,4vw,34px);font-weight:800;color:var(--txt);line-height:1.15;margin-bottom:.75rem;letter-spacing:-.03em}
+.h1 .hl{color:var(--cyn)}
+.h1 .hlp{color:var(--pur2)}
+.sub{font-size:14px;color:var(--txt2);line-height:1.7;max-width:380px;margin:0 auto 1.5rem}
+.trust-row{display:flex;gap:1.25rem;justify-content:center;margin-bottom:2rem;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--txt3);font-weight:500}
+.trust-dot{width:6px;height:6px;border-radius:50%;background:var(--grn)}
+.cta-primary{background:var(--pur);color:#fff;border:none;border-radius:14px;padding:15px 36px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;letter-spacing:-.01em}
+.cta-primary:hover{background:var(--pur2);transform:translateY(-2px)}
+.cta-primary:active{transform:translateY(0) scale(.98)}
+.cta-note{font-size:11px;color:var(--txt3);margin-top:.75rem}
+
+/* ── STEP BODY ── */
+.step-body{padding:1.5rem;flex:1;display:flex;flex-direction:column;gap:1rem}
+.step-q{font-size:20px;font-weight:800;color:var(--txt);letter-spacing:-.02em;line-height:1.2;margin-bottom:.25rem}
+.step-sub{font-size:13px;color:var(--txt2);margin-bottom:.25rem}
+
+/* ── OPTION CARDS ── */
+.option-grid{display:flex;flex-direction:column;gap:10px}
+.opt-card{background:var(--bg3);border:1.5px solid var(--brd);border-radius:16px;padding:1rem 1.2rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:14px;position:relative;overflow:hidden}
+.opt-card:hover{border-color:var(--brd2);background:var(--bg4);transform:translateX(3px)}
+.opt-card.sel{border-color:var(--pur);background:var(--pur4)}
+.opt-card.sel::after{content:'';position:absolute;right:0;top:0;bottom:0;width:3px;background:var(--pur);border-radius:0 16px 16px 0}
+.opt-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;background:var(--bg4)}
+.opt-card.sel .opt-icon{background:var(--pur3)}
+.opt-label{font-size:15px;font-weight:600;color:var(--txt)}
+.opt-sub{font-size:12px;color:var(--txt3);margin-top:2px}
+.opt-check{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--brd2);margin-left:auto;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.opt-card.sel .opt-check{background:var(--pur);border-color:var(--pur)}
+.opt-check svg{width:12px;height:12px;fill:#fff;opacity:0;transform:scale(.5);transition:all .2s}
+.opt-card.sel .opt-check svg{opacity:1;transform:scale(1)}
+
+/* ── CHECKBOX CARDS ── */
+.check-grid{display:flex;flex-direction:column;gap:8px}
+.chk-card{background:var(--bg3);border:1.5px solid var(--brd);border-radius:14px;padding:.85rem 1.1rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:12px}
+.chk-card:hover{border-color:var(--brd2);background:var(--bg4)}
+.chk-card.sel{border-color:var(--cyn);background:var(--cyn3)}
+.chk-box{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--brd2);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.chk-card.sel .chk-box{background:var(--cyn);border-color:var(--cyn)}
+.chk-box svg{width:11px;height:11px;fill:#000;opacity:0;transform:scale(.5);transition:all .15s}
+.chk-card.sel .chk-box svg{opacity:1;transform:scale(1)}
+.chk-label{font-size:14px;font-weight:500;color:var(--txt)}
+.chk-tag{font-size:10px;padding:2px 8px;border-radius:100px;font-weight:600;margin-left:auto;flex-shrink:0}
+
+/* ── SLIDERS ── */
+.slider-section{background:var(--bg3);border:1px solid var(--brd);border-radius:16px;padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:1rem}
+.slider-row{display:flex;flex-direction:column;gap:.4rem}
+.slider-top{display:flex;justify-content:space-between;align-items:center}
+.slider-name{font-size:13px;font-weight:600;color:var(--txt)}
+.slider-val{font-size:13px;font-weight:700;color:var(--cyn);min-width:20px;text-align:right}
+input[type=range]{width:100%;-webkit-appearance:none;height:4px;border-radius:2px;background:var(--bg4);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--pur);border:2px solid var(--pur2);cursor:pointer;transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2)}
+.slider-ticks{display:flex;justify-content:space-between;margin-top:2px}
+.slider-tick{font-size:10px;color:var(--txt3)}
+
+/* ── NAV ── */
+.nav-row{display:flex;gap:10px;align-items:center;padding:0 1.5rem 1.5rem;margin-top:auto}
+.btn-back{background:var(--bg3);color:var(--txt2);border:1px solid var(--brd);border-radius:12px;padding:11px 20px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s}
+.btn-back:hover{background:var(--bg4);color:var(--txt)}
+.btn-next{background:var(--pur);color:#fff;border:none;border-radius:12px;padding:11px 28px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;margin-left:auto;opacity:.4;pointer-events:none}
+.btn-next.on{opacity:1;pointer-events:all}
+.btn-next.on:hover{background:var(--pur2);transform:translateY(-1px)}
+
+/* ── LOADING ── */
+.loading-screen{padding:2.5rem 1.5rem;align-items:center;justify-content:center;text-align:center;min-height:520px;gap:1.5rem}
+.ai-ring{width:80px;height:80px;position:relative;margin:0 auto}
+.ai-ring svg{width:80px;height:80px}
+.ai-track{fill:none;stroke:var(--bg3);stroke-width:6}
+.ai-fill{fill:none;stroke:var(--pur);stroke-width:6;stroke-linecap:round;transform:rotate(-90deg);transform-origin:40px 40px;stroke-dasharray:220;stroke-dashoffset:220;animation:aiSpin 2s ease-in-out infinite}
+@keyframes aiSpin{0%{stroke-dashoffset:220;stroke:var(--pur)}50%{stroke-dashoffset:30;stroke:var(--cyn)}100%{stroke-dashoffset:220;stroke:var(--pur)}}
+.ai-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.ai-dot{width:10px;height:10px;border-radius:50%;background:var(--pur);animation:aiPulse 1s ease-in-out infinite}
+@keyframes aiPulse{0%,100%{transform:scale(1);background:var(--pur)}50%{transform:scale(1.4);background:var(--cyn)}}
+.loading-msgs{min-height:24px}
+.loading-msg{font-size:15px;font-weight:600;color:var(--txt);animation:fadeUp .4s ease}
+.loading-sub{font-size:13px;color:var(--txt2)}
+.loading-bars{display:flex;gap:4px;align-items:center;justify-content:center;height:20px}
+.lbar{width:4px;border-radius:2px;animation:lbounce .8s ease-in-out infinite}
+.lbar:nth-child(1){background:var(--pur);animation-delay:0s}
+.lbar:nth-child(2){background:var(--pur2);animation-delay:.1s}
+.lbar:nth-child(3){background:var(--cyn);animation-delay:.2s}
+.lbar:nth-child(4){background:var(--cyn2);animation-delay:.3s}
+.lbar:nth-child(5){background:var(--pur);animation-delay:.15s}
+@keyframes lbounce{0%,100%{height:4px;opacity:.4}50%{height:18px;opacity:1}}
+
+/* ── PARTIAL RESULT ── */
+.partial-body{padding:1.5rem;flex:1}
+.score-ring-wrap{display:flex;justify-content:center;margin-bottom:1.25rem}
+.score-ring{position:relative;width:120px;height:120px}
+.score-ring svg{width:120px;height:120px}
+.score-track{fill:none;stroke:var(--bg3);stroke-width:8}
+.score-fill{fill:none;stroke-width:8;stroke-linecap:round;transform:rotate(-90deg);transform-origin:60px 60px;stroke-dasharray:345;transition:stroke-dashoffset 1.5s cubic-bezier(.16,1,.3,1)}
+.score-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-num{font-size:28px;font-weight:800;color:var(--txt);letter-spacing:-.02em}
+.score-pct{font-size:11px;color:var(--txt3);font-weight:500}
+.archetype-card{background:var(--pur4);border:1px solid var(--pur3);border-radius:16px;padding:1rem 1.2rem;display:flex;align-items:center;gap:12px;margin-bottom:1rem}
+.arch-icon-big{width:48px;height:48px;border-radius:14px;background:var(--pur3);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.arch-name{font-size:18px;font-weight:800;color:var(--pur2);letter-spacing:-.01em}
+.arch-tag{font-size:11px;color:var(--pur2);opacity:.7;margin-top:2px}
+.blur-preview{background:var(--bg3);border:1px solid var(--brd);border-radius:16px;padding:1rem 1.2rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.blur-rows{display:flex;flex-direction:column;gap:8px}
+.blur-row{height:12px;border-radius:6px;background:var(--bg4)}
+.blur-row:nth-child(1){width:85%}
+.blur-row:nth-child(2){width:70%}
+.blur-row:nth-child(3){width:90%}
+.blur-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;backdrop-filter:blur(4px);background:linear-gradient(to bottom,transparent,var(--bg3)90%)}
+.blur-label{font-size:13px;font-weight:600;color:var(--txt2)}
+.unlock-btn{background:linear-gradient(135deg,var(--pur),var(--cyn));color:#fff;border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;width:100%;transition:all .2s;letter-spacing:-.01em}
+.unlock-btn:hover{opacity:.9;transform:translateY(-1px)}
+
+/* ── EMAIL GATE ── */
+.gate-body{padding:2rem 1.5rem;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:1rem;min-height:480px}
+.gate-icon{width:64px;height:64px;background:var(--pur4);border:1px solid var(--pur3);border-radius:20px;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.gate-icon svg{width:32px;height:32px;fill:var(--pur2)}
+.gate-h{font-size:22px;font-weight:800;color:var(--txt);letter-spacing:-.02em}
+.gate-s{font-size:13px;color:var(--txt2);line-height:1.6;max-width:360px}
+.gate-includes{background:var(--bg3);border:1px solid var(--brd);border-radius:14px;padding:.9rem 1.1rem;width:100%;max-width:380px;text-align:left}
+.gate-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--txt2);padding:.3rem 0}
+.gate-item svg{width:14px;height:14px;flex-shrink:0}
+.gate-input-wrap{display:flex;gap:8px;width:100%;max-width:380px}
+.gate-input-wrap input{flex:1;background:var(--bg3);border:1.5px solid var(--brd);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--txt);font-family:'Inter',sans-serif;outline:none;transition:border-color .2s}
+.gate-input-wrap input:focus{border-color:var(--pur)}
+.gate-input-wrap input::placeholder{color:var(--txt3)}
+.gate-submit{background:var(--pur);color:#fff;border:none;border-radius:12px;padding:12px 20px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap;transition:all .2s}
+.gate-submit:hover{background:var(--pur2)}
+.gate-note{font-size:11px;color:var(--txt3)}
+
+/* ── FINAL REPORT ── */
+.report-hero{background:var(--bg2);border-bottom:1px solid var(--brd);padding:1.5rem}
+.report-badge{display:inline-flex;align-items:center;gap:6px;background:var(--cyn3);border:1px solid #0e4a5c;color:var(--cyn);font-size:10px;font-weight:700;padding:4px 10px;border-radius:100px;margin-bottom:.75rem;letter-spacing:.06em;text-transform:uppercase}
+.report-name{font-size:11px;color:var(--txt3);font-weight:500;margin-bottom:.2rem}
+.report-arch{font-size:26px;font-weight:800;color:var(--txt);letter-spacing:-.02em;margin-bottom:.2rem}
+.report-arch span{color:var(--pur2)}
+.report-score-row{display:flex;align-items:center;gap:.75rem;margin-top:.75rem}
+.mini-score-bar{flex:1;height:6px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.mini-score-fill{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--pur),var(--cyn));transition:width 1.2s cubic-bezier(.16,1,.3,1)}
+.mini-score-num{font-size:13px;font-weight:700;color:var(--cyn);white-space:nowrap}
+
+.report-body{padding:1.25rem 1.5rem;display:flex;flex-direction:column;gap:1.25rem}
+.report-section-title{font-size:11px;font-weight:700;color:var(--txt3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.6rem}
+.insight-text{font-size:14px;color:var(--txt2);line-height:1.7;background:var(--bg3);border-radius:12px;padding:1rem;border-left:3px solid var(--pur)}
+.plan-days{display:flex;flex-direction:column;gap:8px}
+.day-card{background:var(--bg3);border:1px solid var(--brd);border-radius:14px;padding:.85rem 1.1rem;display:flex;gap:12px;align-items:flex-start}
+.day-num{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0}
+.day-content{flex:1}
+.day-title{font-size:13px;font-weight:700;color:var(--txt);margin-bottom:2px}
+.day-desc{font-size:12px;color:var(--txt3);line-height:1.5}
+.day-time{font-size:10px;color:var(--txt3);margin-top:4px;display:flex;align-items:center;gap:4px}
+
+.song-chips{display:flex;flex-direction:column;gap:8px}
+.song-chip{background:var(--bg3);border:1px solid var(--brd);border-radius:12px;padding:.7rem 1rem;display:flex;align-items:center;gap:10px}
+.song-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.song-info .st{font-size:13px;font-weight:600;color:var(--txt)}
+.song-info .sa{font-size:11px;color:var(--txt3)}
+.song-why{font-size:11px;color:var(--pur2);margin-left:auto;text-align:right;line-height:1.4;max-width:120px}
+
+.report-cta{background:var(--bg3);border:1px solid var(--brd);border-radius:16px;padding:1.1rem;display:flex;gap:12px;align-items:center;margin:0 1.5rem 1.5rem}
+.report-cta-text h4{font-size:14px;font-weight:700;color:var(--txt);margin-bottom:3px}
+.report-cta-text p{font-size:12px;color:var(--txt3);line-height:1.4}
+.report-cta-btn{background:var(--pur);color:#fff;border:none;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap;flex-shrink:0}
+
+.metrics-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.metric-c{background:var(--bg3);border-radius:12px;padding:.85rem;text-align:center;border:1px solid var(--brd)}
+.metric-v{font-size:20px;font-weight:800;color:var(--txt);letter-spacing:-.01em}
+.metric-l{font-size:10px;color:var(--txt3);margin-top:2px;font-weight:500}
+</style>
+
+<h2 class="sr-only">SingReady: singing confidence diagnosis tool — discover your voice archetype and get a personalised 7-day plan</h2>
+
+<div class="shell">
+
+<!-- LANDING -->
+<div class="screen on" id="sc-land">
+  <div style="padding:1.1rem 1.5rem;display:flex;align-items:center;justify-content:space-between">
+    <div class="logo-mark">
+      <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>
+      <div class="logo-text">Sing<span>Ready</span>&#8482;</div>
+    </div>
+    <div style="font-size:11px;color:var(--txt3);font-weight:500">by Wiingy</div>
+  </div>
+  <div class="landing screen on">
+    <div class="landing-badge">
+      <div class="wave-bars"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>
+      AI-powered vocal diagnosis
+    </div>
+    <h1 class="h1">Why do you <span class="hl">freeze</span><br>while <span class="hlp">singing?</span></h1>
+    <p class="sub">Take the 3-minute confidence diagnosis to uncover your vocal blocks, discover your singer archetype, and get a personalised 7-day plan.</p>
+    <div class="trust-row">
+      <div class="trust-item"><div class="trust-dot"></div>3 min to complete</div>
+      <div class="trust-item"><div class="trust-dot"></div>12,000+ singers diagnosed</div>
+      <div class="trust-item"><div class="trust-dot"></div>Free forever</div>
+    </div>
+    <button class="cta-primary" onclick="startDiag()">Start my diagnosis</button>
+    <div class="cta-note">No signup needed to begin</div>
+  </div>
+</div>
+
+<!-- STEP 1 -->
+<div class="screen" id="sc-s1">
+  <div class="topbar">
+    <div class="logo-mark">
+      <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>
+      <div class="logo-text">Sing<span>Ready</span>&#8482;</div>
+    </div>
+    <div class="step-counter">Step 1 of 4</div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-labels">
+      <span class="prog-label active">Scenario</span>
+      <span class="prog-label">Problems</span>
+      <span class="prog-label">Self-check</span>
+      <span class="prog-label">Diagnosis</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" style="width:8%"></div></div>
+  </div>
+  <div class="step-body">
+    <div class="step-q">Where do you struggle the most?</div>
+    <div class="step-sub">Pick the situation that triggers your biggest singing anxiety</div>
+    <div class="option-grid" id="s1-opts">
+      <div class="opt-card" data-v="stage" onclick="pickSingle('s1',this)">
+        <div class="opt-icon">&#127908;</div>
+        <div><div class="opt-label">Singing on stage</div><div class="opt-sub">Performing in front of an audience</div></div>
+        <div class="opt-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="opt-card" data-v="friends" onclick="pickSingle('s1',this)">
+        <div class="opt-icon">&#128101;</div>
+        <div><div class="opt-label">Singing with friends</div><div class="opt-sub">Casual settings, karaoke, gatherings</div></div>
+        <div class="opt-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="opt-card" data-v="record" onclick="pickSingle('s1',this)">
+        <div class="opt-icon">&#127911;</div>
+        <div><div class="opt-label">Recording my voice</div><div class="opt-sub">Hearing yourself back triggers anxiety</div></div>
+        <div class="opt-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="opt-card" data-v="alone" onclick="pickSingle('s1',this)">
+        <div class="opt-icon">&#128100;</div>
+        <div><div class="opt-label">Even singing alone</div><div class="opt-sub">Self-consciousness strikes even in private</div></div>
+        <div class="opt-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="btn-back" onclick="goLand()">Back</button>
+    <button class="btn-next" id="n1" onclick="goStep(2)">Next &rarr;</button>
+  </div>
+</div>
+
+<!-- STEP 2 -->
+<div class="screen" id="sc-s2">
+  <div class="topbar">
+    <div class="logo-mark">
+      <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>
+      <div class="logo-text">Sing<span>Ready</span>&#8482;</div>
+    </div>
+    <div class="step-counter">Step 2 of 4</div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-labels">
+      <span class="prog-label done">Scenario</span>
+      <span class="prog-label active">Problems</span>
+      <span class="prog-label">Self-check</span>
+      <span class="prog-label">Diagnosis</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" style="width:33%"></div></div>
+  </div>
+  <div class="step-body">
+    <div class="step-q">What happens when you sing?</div>
+    <div class="step-sub">Select all that apply &mdash; be honest, this shapes your diagnosis</div>
+    <div class="check-grid">
+      <div class="chk-card" data-v="shakes" onclick="toggleChk(this)">
+        <div class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="chk-label">My voice shakes or trembles</div>
+        <div class="chk-tag" style="background:#2D1B69;color:#A78BFA">Fear</div>
+      </div>
+      <div class="chk-card" data-v="pitch" onclick="toggleChk(this)">
+        <div class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="chk-label">I go off-pitch easily</div>
+        <div class="chk-tag" style="background:#083344;color:#22D3EE">Pitch</div>
+      </div>
+      <div class="chk-card" data-v="lyrics" onclick="toggleChk(this)">
+        <div class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="chk-label">I forget lyrics when nervous</div>
+        <div class="chk-tag" style="background:#2D1B69;color:#A78BFA">Fear</div>
+      </div>
+      <div class="chk-card" data-v="avoid" onclick="toggleChk(this)">
+        <div class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="chk-label">I avoid singing completely</div>
+        <div class="chk-tag" style="background:#1c1200;color:#F59E0B">Avoidance</div>
+      </div>
+      <div class="chk-card" data-v="breath" onclick="toggleChk(this)">
+        <div class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="chk-label">I run out of breath mid-phrase</div>
+        <div class="chk-tag" style="background:#083344;color:#22D3EE">Breath</div>
+      </div>
+      <div class="chk-card" data-v="crack" onclick="toggleChk(this)">
+        <div class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="chk-label">My voice cracks on high notes</div>
+        <div class="chk-tag" style="background:#083344;color:#22D3EE">Pitch</div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="btn-back" onclick="goStep(2)">Back</button>
+    <button class="btn-next on" onclick="goStep(3)">Next &rarr;</button>
+  </div>
+</div>
+<!-- AI INSIGHT SCREEN -->
+<div class="screen" id="sc-insight">
+  <div class="topbar">
+    <div class="logo-text">Sing<span>Ready</span>™</div>
+    <div class="step-counter">Analyzing pattern...</div>
+  </div>
+
+  <div class="loading-screen" style="display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:500px;text-align:center">
+    <div class="loading-msg">
+      🧠 We detected a pattern in your singing behavior...
+    </div>
+
+    <div class="loading-sub">
+      Most singers with your inputs struggle with a hidden confidence block.
+    </div>
+
+    <button class="cta-primary" onclick="goToStep3()">
+      Continue →
+    </button>
+  </div>
+</div>
+<!-- STEP 3 -->
+<div class="screen" id="sc-s3">
+  <div class="topbar">
+    <div class="logo-mark">
+      <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>
+      <div class="logo-text">Sing<span>Ready</span>&#8482;</div>
+    </div>
+    <div class="step-counter">Step 3 of 4</div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-labels">
+      <span class="prog-label done">Scenario</span>
+      <span class="prog-label done">Problems</span>
+      <span class="prog-label active">Self-check</span>
+      <span class="prog-label">Diagnosis</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" style="width:66%"></div></div>
+  </div>
+  <div class="step-body">
+    <div class="step-q">Rate yourself honestly</div>
+    <div class="step-sub">These 3 sliders calibrate your diagnosis &mdash; no right or wrong answers</div>
+    <div class="slider-section">
+      <div class="slider-row">
+        <div class="slider-top">
+          <div class="slider-name">&#127925; Pitch control</div>
+          <div class="slider-val" id="sv-pitch">5</div>
+        </div>
+        <input type="range" min="1" max="10" step="1" value="5" id="sl-pitch" oninput="updateSlider('pitch',this.value)">
+        <div class="slider-ticks"><span class="slider-tick">1</span><span class="slider-tick">5</span><span class="slider-tick">10</span></div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-top">
+          <div class="slider-name">&#128170; Confidence level</div>
+          <div class="slider-val" id="sv-conf">5</div>
+        </div>
+        <input type="range" min="1" max="10" step="1" value="5" id="sl-conf" oninput="updateSlider('conf',this.value)">
+        <div class="slider-ticks"><span class="slider-tick">1</span><span class="slider-tick">5</span><span class="slider-tick">10</span></div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-top">
+          <div class="slider-name">&#128168; Breath control</div>
+          <div class="slider-val" id="sv-breath">5</div>
+        </div>
+        <input type="range" min="1" max="10" step="1" value="5" id="sl-breath" oninput="updateSlider('breath',this.value)">
+        <div class="slider-ticks"><span class="slider-tick">1</span><span class="slider-tick">5</span><span class="slider-tick">10</span></div>
+      </div>
+    </div>
+    <div style="font-size:12px;color:var(--txt3);text-align:center">Move sliders to reflect how you genuinely feel &mdash; not your goal</div>
+  </div>
+  <div class="nav-row">
+    <button class="btn-back" onclick="goStep(2)">Back</button>
+    <button class="btn-next on" onclick="goCoach()">Continue →</button>
+  </div>
+</div>
+
+<!-- LOADING -->
+<!-- MICRO COACHING -->
+<div class="screen" id="sc-coach">
+  <div class="topbar">
+    <div class="logo-text">Sing<span>Ready</span>™</div>
+    <div class="step-counter">Quick Exercise</div>
+  </div>
+
+  <div class="loading-screen" style="display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:500px;text-align:center">
+    
+    <div class="loading-msg" style="margin-bottom:10px">
+      🎤 Try this for 10 seconds
+    </div>
+
+    <div class="loading-sub">
+      Hum any comfortable note softly — don’t try to sound perfect.
+      Just notice your breath and how your voice feels.
+    </div>
+
+    <button class="cta-primary" style="margin-top:20px" onclick="runLoading()">
+      I Tried It →
+    </button>
+
+  </div>
+</div>
+<div class="screen" id="sc-load">
+  <div style="padding:1.1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--brd)">
+    <div class="logo-mark">
+      <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>
+      <div class="logo-text">Sing<span>Ready</span>&#8482;</div>
+    </div>
+    <div class="step-counter">Analysing...</div>
+  </div>
+  <div class="loading-screen">
+    <div class="ai-ring">
+      <svg viewBox="0 0 80 80"><circle class="ai-track" cx="40" cy="40" r="34"/><circle class="ai-fill" cx="40" cy="40" r="34"/></svg>
+      <div class="ai-inner"><div class="ai-dot"></div></div>
+    </div>
+    <div class="loading-msgs"><div class="loading-msg" id="load-msg">Analysing your singing pattern...</div></div>
+    <div class="loading-bars">
+      <div class="lbar"></div><div class="lbar"></div><div class="lbar"></div><div class="lbar"></div><div class="lbar"></div>
+    </div>
+    <div class="loading-sub" id="load-sub">Cross-referencing 14 confidence indicators</div>
+  </div>
+</div>
+
+<!-- PARTIAL RESULT -->
+<div class="screen" id="sc-partial">
+  <div class="topbar">
+    <div class="logo-mark">
+      <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>
+      <div class="logo-text">Sing<span>Ready</span>&#8482;</div>
+    </div>
+    <div style="font-size:11px;color:var(--grn);font-weight:600">&#10003; Diagnosis complete</div>
+  </div>
+  <div class="partial-body">
+    <div style="font-size:13px;color:var(--txt3);margin-bottom:.75rem;text-align:center">Your confidence score</div>
+    <div class="score-ring-wrap">
+      <div class="score-ring">
+        <svg viewBox="0 0 120 120"><circle class="score-track" cx="60" cy="60" r="50"/><circle class="score-fill" id="score-circle" cx="60" cy="60" r="50" style="stroke-dashoffset:345"/></svg>
+        <div class="score-inner"><div class="score-num" id="p-score">0%</div><div class="score-pct">confidence</div></div>
+      </div>
+    </div>
+    <div class="archetype-card">
+      <div class="arch-icon-big" id="p-arch-icon">&#129504;</div>
+      <div><div style="font-size:11px;color:var(--txt3);margin-bottom:3px">Your singer archetype</div><div class="arch-name" id="p-arch-name">Overthinker</div><div class="arch-tag" id="p-arch-tag">Fear-based confidence blocks</div></div>
+    </div>
+    <div class="blur-preview">
+      <div style="font-size:13px;font-weight:600;color:var(--txt);margin-bottom:.6rem">Your 7-day plan &amp; full insight</div>
+      <div class="blur-rows"><div class="blur-row"></div><div class="blur-row"></div><div class="blur-row"></div></div>
+      <div class="blur-overlay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--txt2)" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><div class="blur-label">Unlock to reveal your full report</div></div>
+    </div>
+    <button class="unlock-btn" onclick="goGate()">Unlock full 7-day plan &rarr;</button>
+  </div>
+</div>
+
+<!-- EMAIL GATE -->
+<div class="screen" id="sc-gate">
+  <div class="topbar">
+    <div class="logo-mark">
+      <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>
+      <div class="logo-text">Sing<span>Ready</span>&#8482;</div>
+    </div>
+    <div style="font-size:11px;color:var(--txt3)">One last step</div>
+  </div>
+  <div class="gate-body">
+    <div class="gate-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+    <div class="gate-h">Your full report is ready</div>
+    <div class="gate-s">Enter your email to unlock your archetype breakdown, personalised 7-day plan, and matched songs — all built specifically for you.</div>
+    <div class="gate-includes">
+      <div class="gate-item"><svg viewBox="0 0 14 14" fill="none" stroke="var(--grn)" stroke-width="2"><polyline points="2,7 5,10 12,4"/></svg>Full archetype insight &amp; what it means</div>
+      <div class="gate-item"><svg viewBox="0 0 14 14" fill="none" stroke="var(--grn)" stroke-width="2"><polyline points="2,7 5,10 12,4"/></svg>Personalised 7-day practice plan</div>
+      <div class="gate-item"><svg viewBox="0 0 14 14" fill="none" stroke="var(--grn)" stroke-width="2"><polyline points="2,7 5,10 12,4"/></svg>5 songs matched to your voice &amp; block type</div>
+      <div class="gate-item"><svg viewBox="0 0 14 14" fill="none" stroke="var(--grn)" stroke-width="2"><polyline points="2,7 5,10 12,4"/></svg>Free trial lesson booking link</div>
+    </div>
+    <div class="gate-input-wrap">
+      <input type="email" id="g-email" placeholder="your@email.com" />
+      <button class="gate-submit" onclick="submitEmail()">Get my plan</button>
+    </div>
+    <div class="gate-note">No spam. Unsubscribe anytime. Your data is never sold.</div>
+  </div>
+</div>
+
+<!-- FINAL REPORT -->
+<div class="screen" id="sc-report">
+  <div class="report-hero">
+    <div class="report-badge">&#10003; Diagnosis complete</div>
+    <div class="report-name">Your singer archetype</div>
+    <div class="report-arch" id="r-arch-title">The <span id="r-arch-word">Overthinker</span></div>
+    <div class="report-score-row">
+      <div style="font-size:12px;color:var(--txt3);white-space:nowrap">Confidence score</div>
+      <div class="mini-score-bar"><div class="mini-score-fill" id="r-bar-fill" style="width:0%"></div></div>
+      <div class="mini-score-num" id="r-score-num">64%</div>
+    </div>
+  </div>
+  <div class="report-body">
+    <div>
+      <div class="report-section-title">What this means for you</div>
+      <div class="insight-text" id="r-insight"></div>
+    </div>
+  <!-- CONFIDENCE PROJECTION -->
+<div class="projection-card" style="background:var(--bg3);border:1px solid var(--brd);border-radius:16px;padding:1rem;margin-top:12px">
+
+  <div style="font-size:12px;color:var(--txt3);margin-bottom:6px">
+    Your improvement projection
+  </div>
+
+  <div style="font-size:16px;font-weight:700;color:var(--txt);margin-bottom:6px">
+    You can reach <span id="proj-score" style="color:var(--cyn)">85%</span> confidence
+  </div>
+
+  <div style="font-size:12px;color:var(--txt2)">
+    in the next 14 days if you follow your plan consistently
+  </div>
+
+  <div style="margin-top:10px;height:6px;background:var(--bg4);border-radius:3px;overflow:hidden">
+    <div id="proj-bar" style="height:6px;background:linear-gradient(90deg,var(--pur),var(--cyn));width:0%"></div>
+  
+  
+  <div>
+      <div class="report-section-title">Your vocal metrics</div>
+      <div class="metrics-row" id="r-metrics"></div>
+    </div>
+    <div>
+      <div class="report-section-title">Your 7-day plan</div>
+      <div class="plan-days" id="r-plan"></div>
+    </div>
+    <div>
+      <div class="report-section-title">Songs to start with</div>
+      <div class="song-chips" id="r-songs"></div>
+    </div>
+  </div>
+  <div class="report-cta">
+    <div class="report-cta-text"><h4>Accelerate with a Wiingy tutor</h4><p>1-on-1 lessons produce results 3x faster than practising alone</p></div>
+    <button class="report-cta-btn" onclick="openLink('https://wiingy.com/singing-lessons')">Book free trial</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+function goToStep3(){
+  // Hide all screens first
+  document.querySelectorAll('.screen').forEach(function(s){
+    s.classList.remove('on');
+  });
+
+  // Show Step 3
+  document.getElementById('sc-s3').classList.add('on');
+}
+function goCoach(){
+  document.querySelectorAll('.screen').forEach(function(s){
+    s.classList.remove('on');
+  });
+
+  var coachScreen = document.getElementById('sc-coach');
+
+  if(coachScreen){
+    coachScreen.classList.add('on');
+  } else {
+    alert("Coach screen not found ❌");
+  }
+}
+var state={scenario:'',problems:[],pitch:5,conf:5,breath:5,score:0,archetype:''};
+
+var ARCHETYPES={
+  overthinker:{
+    name:'The Overthinker',word:'Overthinker',icon:'&#129504;',tag:'Fear-based confidence blocks',color:'#7C3AED',
+    insight:'Your biggest enemy is not your voice — it is the mental loop that fires before you even open your mouth. Overthinkers have often been told to "just relax" but that is exactly the wrong advice. Your brain has learned to treat singing as a threat. The fix is not relaxation — it is exposure, repetition, and small controlled performances that retrain your nervous system to feel safe while singing.',
+    metrics:[{l:'Fear response',v:'High',c:'#EF4444'},{l:'Pitch potential',v:'Good',c:'#10B981'},{l:'Main block',v:'Mental',c:'#7C3AED'}],
+    plan:[
+      {d:'Day 1',t:'Voice journaling',desc:'Record yourself humming — just humming — for 30 seconds. Do not listen back yet. The goal is just to press record.',time:'5 min',col:'#2D1B69',tc:'#A78BFA'},
+      {d:'Day 2',t:'Listen without judgment',desc:'Listen to yesterday\'s recording. Write 3 things you heard — no "bad" allowed. Only observations.',time:'10 min',col:'#2D1B69',tc:'#A78BFA'},
+      {d:'Day 3',t:'Sing to nobody',desc:'Sing one song alone with the door closed and lights off if needed. Focus on finishing, not quality.',time:'5 min',col:'#2D1B69',tc:'#A78BFA'},
+      {d:'Day 4',t:'Micro-performance',desc:'Sing one line to a person you fully trust. That is it. One line.',time:'2 min',col:'#1A0F3E',tc:'#7C3AED'},
+      {d:'Day 5',t:'Breath reset ritual',desc:'Box breathe (4-4-4-4) before every singing session this week. This signals safety to your nervous system.',time:'3 min',col:'#1A0F3E',tc:'#7C3AED'},
+      {d:'Day 6',t:'Full song — record it',desc:'Record yourself singing a full song. The recording is for nobody. You can delete it after.',time:'10 min',col:'#1A0F3E',tc:'#7C3AED'},
+      {d:'Day 7',t:'Reflect + plan next week',desc:'What felt different? Write it down. Overthinkers improve fastest when they track their exposure history.',time:'5 min',col:'#2D1B69',tc:'#A78BFA'},
+    ],
+    songs:[
+      {t:'The Night We Met',a:'Lord Huron',icon:'&#127769;',why:'Slow tempo, manageable range — ideal for Overthinkers starting out'},
+      {t:'Skinny Love',a:'Birdy',icon:'&#127807;',why:'Intimate dynamic hides imperfections, builds emotional confidence'},
+      {t:'Landslide',a:'Fleetwood Mac',icon:'&#127752;',why:'Gradual build — you warm up as the song progresses'},
+    ]
+  },
+  pitchFighter:{
+    name:'The Pitch Fighter',word:'Pitch Fighter',icon:'&#127925;',tag:'Technical pitch accuracy blocks',color:'#22D3EE',
+    insight:'Your confidence issues are rooted in something very fixable: your ear and voice are not yet calibrated to each other. This is not a talent problem — it is a training problem. Pitch fighters can hear when they are off but cannot yet correct in real time. The gap between what you hear in your head and what comes out closes significantly within 4-6 weeks of targeted ear training. Your confidence will rise the moment your pitch becomes reliable.',
+    metrics:[{l:'Ear accuracy',v:'Developing',c:'#22D3EE'},{l:'Fear response',v:'Medium',c:'#F59E0B'},{l:'Main block',v:'Pitch',c:'#22D3EE'}],
+    plan:[
+      {d:'Day 1',t:'Interval ear training',desc:'Download a free ear training app (Tenuto, Musictheory.net). Do 5 minutes of interval recognition — just listening, no singing yet.',time:'5 min',col:'#083344',tc:'#22D3EE'},
+      {d:'Day 2',t:'Pitch matching drill',desc:'Play a piano app. Hit one note. Hum it. Check on a tuner app if you matched it. Do 20 notes. No judgment — just data.',time:'8 min',col:'#083344',tc:'#22D3EE'},
+      {d:'Day 3',t:'5-note scale daily',desc:'Sing a 5-note scale (do-re-mi-fa-sol) on "ma". Record it. Compare with the piano. Identify where you drift.',time:'5 min',col:'#083344',tc:'#22D3EE'},
+      {d:'Day 4',t:'Siren glide',desc:'Glide from your lowest to highest comfortable note continuously on "eee". No stops. This trains smooth pitch movement.',time:'5 min',col:'#0F172A',tc:'#67E8F9'},
+      {d:'Day 5',t:'Sing with a tuner',desc:'Sing one verse of a slow song while watching a pitch tuner app. See which notes go sharp or flat. Map your problem zones.',time:'10 min',col:'#0F172A',tc:'#67E8F9'},
+      {d:'Day 6',t:'Shadowing drill',desc:'Play your target song and sing along 1 beat behind the artist. Shadowing forces your ear to correct in real time.',time:'8 min',col:'#0F172A',tc:'#67E8F9'},
+      {d:'Day 7',t:'Unaccompanied run',desc:'Sing one verse with no music. Record it. This reveals your true pitch baseline without the crutch of instrumentation.',time:'5 min',col:'#083344',tc:'#22D3EE'},
+    ],
+    songs:[
+      {t:'Halo',a:'Beyonc\u00e9',icon:'&#11088;',why:'Stepwise melody — minimal jumps makes pitch tracking manageable'},
+      {t:'Someone Like You',a:'Adele',icon:'&#10084;',why:'Slow, predictable melodic movement ideal for pitch training'},
+      {t:'Stay With Me',a:'Sam Smith',icon:'&#127926;',why:'Limited range with clear melodic patterns to lock onto'},
+    ]
+  },
+  closedVoice:{
+    name:'The Closed Voice',word:'Closed Voice',icon:'&#128168;',tag:'Breath and resonance restrictions',color:'#10B981',
+    insight:'Your voice is being strangled by tension before it ever leaves your body. Closed Voice singers produce a thin, quiet, or restricted tone — not because their voice is weak but because habitual tension in the throat, jaw, and shoulders is cutting off resonance and breath support. The good news: tension is a habit, and habits can be changed. Opening your voice is one of the most dramatic and fast transformations in vocal training.',
+    metrics:[{l:'Breath support',v:'Low',c:'#EF4444'},{l:'Resonance',v:'Restricted',c:'#F59E0B'},{l:'Main block',v:'Tension',c:'#10B981'}],
+    plan:[
+      {d:'Day 1',t:'Body scan before singing',desc:'Before touching a note: roll your neck, drop your shoulders, unclench your jaw, shake your hands loose. Notice where you hold tension.',time:'3 min',col:'#052e16',tc:'#4ade80'},
+      {d:'Day 2',t:'Straw phonation',desc:'Sing through a thin straw for 5 minutes. This creates back-pressure that opens your throat automatically.',time:'5 min',col:'#052e16',tc:'#4ade80'},
+      {d:'Day 3',t:'Lip trill workout',desc:'Lip trill up and down 5-note scales. If your lips stop, your breath dropped. Keep the trill to keep the breath flowing.',time:'5 min',col:'#052e16',tc:'#4ade80'},
+      {d:'Day 4',t:'Yawn-sigh technique',desc:'Begin a genuine yawn (throat opens), then sigh the air out while releasing a note. Feel your throat stay open. Repeat 8 times.',time:'5 min',col:'#14532d',tc:'#86efac'},
+      {d:'Day 5',t:'Resonance humming',desc:'Hum on "mmm" and feel the vibration move from your chest to your nose to your forehead. Chase the buzz forward.',time:'5 min',col:'#14532d',tc:'#86efac'},
+      {d:'Day 6',t:'Projection drill',desc:'Sing to a wall 10 feet away. Imagine the sound touching the wall. This opens posture and resonance simultaneously.',time:'8 min',col:'#14532d',tc:'#86efac'},
+      {d:'Day 7',t:'Full song — open posture',desc:'Sing a full song standing tall, chin level, shoulders back. Notice how dramatically different the sound is from hunched.',time:'10 min',col:'#052e16',tc:'#4ade80'},
+    ],
+    songs:[
+      {t:'Hallelujah',a:'Leonard Cohen / Jeff Buckley',icon:'&#127561;',why:'Slow and spacious — rewards an open throat over vocal acrobatics'},
+      {t:'The Sound of Silence',a:'Simon & Garfunkel',icon:'&#127900;',why:'Demands projection and resonance over range'},
+      {t:'River',a:'Leon Bridges',icon:'&#127754;',why:'Relaxed groove encourages natural breath and open tone'},
+    ]
+  },
+  silentAvoider:{
+    name:'The Silent Avoider',word:'Silent Avoider',icon:'&#128263;',tag:'Avoidance-pattern confidence blocks',color:'#F59E0B',
+    insight:'You have not lost your voice — you have hidden it. Silent Avoiders have often experienced a moment of embarrassment, criticism, or perceived failure that caused them to withdraw singing from their identity. The avoidance feels protective but it compounds over time. Every year of not singing makes the fear feel more legitimate. The path back is not a leap — it is a sequence of tiny, non-threatening exposures that prove singing is safe again.',
+    metrics:[{l:'Avoidance level',v:'High',c:'#EF4444'},{l:'Potential',v:'Untapped',c:'#10B981'},{l:'Main block',v:'History',c:'#F59E0B'}],
+    plan:[
+      {d:'Day 1',t:'The private hum',desc:'Hum one familiar song under your breath while doing something else — cooking, walking, washing dishes. This is not practice. It is permission.',time:'Anytime',col:'#1c1200',tc:'#F59E0B'},
+      {d:'Day 2',t:'Find your anchor song',desc:'Choose one song that you loved before the avoidance started. This is your safe song. No performance required.',time:'10 min',col:'#1c1200',tc:'#F59E0B'},
+      {d:'Day 3',t:'Sing the anchor song privately',desc:'Sing your anchor song once, completely alone. Focus on finishing — not quality. Finishing is the entire goal.',time:'5 min',col:'#1c1200',tc:'#F59E0B'},
+      {d:'Day 4',t:'Write the story',desc:'Write briefly about when you stopped singing. Getting it out of your head and onto paper reduces its emotional weight significantly.',time:'10 min',col:'#431407',tc:'#FCD34D'},
+      {d:'Day 5',t:'Sing to a pet or plant',desc:'Genuinely. Sing your anchor song to your pet, a houseplant, or an empty chair. Non-human audiences remove all judgment.',time:'3 min',col:'#431407',tc:'#FCD34D'},
+      {d:'Day 6',t:'Karaoke test',desc:'Find a karaoke track of your anchor song on YouTube. Sing along quietly. No recording. Just reintroducing yourself to the sound.',time:'5 min',col:'#431407',tc:'#FCD34D'},
+      {d:'Day 7',t:'Define your why',desc:'Write why you want to sing again. One sentence. This becomes your anchor when avoidance returns. It will return — you need the reason ready.',time:'5 min',col:'#1c1200',tc:'#F59E0B'},
+    ],
+    songs:[
+      {t:'Yellow',a:'Coldplay',icon:'&#127774;',why:'Universally known — removes lyric anxiety completely'},
+      {t:'What\'s Up',a:'4 Non Blondes',icon:'&#9889;',why:'Emotionally releasing — built for cathartic singers'},
+      {t:'Dreams',a:'Fleetwood Mac',icon:'&#127753;',why:'Gentle entry — no high notes, familiar melody'},
+    ]
+  }
+};
+
+function showOnly(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});
+  document.getElementById(id).classList.add('on');
+}
+
+function startDiag(){showOnly('sc-s1')}
+function goLand(){showOnly('sc-land')}
+
+function goStep(n){
+
+  if(n===2){
+    var sel=document.querySelector('#sc-s1 .opt-card.sel');
+    if(!sel) return;
+    state.scenario=sel.getAttribute('data-v');
+  }
+
+  if(n===3){
+    state.problems=[];
+    document.querySelectorAll('#sc-s2 .chk-card.sel').forEach(function(c){
+      state.problems.push(c.getAttribute('data-v'))
+    });
+
+    showOnly('sc-insight'); // NEW
+    return;
+  }
+
+  showOnly('sc-s'+n);
+}
+
+function pickSingle(group,el){
+  document.querySelectorAll('#sc-s1 .opt-card').forEach(function(c){
+    c.classList.remove('sel')
+  });
+  el.classList.add('sel');
+
+  document.getElementById('n1').classList.add('on'); // IMPORTANT
+}
+
+function toggleChk(el){el.classList.toggle('sel')}
+
+function updateSlider(key,val){
+  document.getElementById('sv-'+key).textContent=val;
+  if(key==='pitch') state.pitch=parseInt(val);
+  if(key==='conf') state.conf=parseInt(val);
+  if(key==='breath') state.breath=parseInt(val);
+}
+
+var loadMsgs=[
+  ['Analysing your singing pattern...','Cross-referencing 14 confidence indicators'],
+  ['Detecting confidence blockers...','Mapping your vocal fear signature'],
+  ['Identifying your archetype...','Matching against 4 singer profiles'],
+  ['Generating your 7-day plan...','Personalising 28 possible exercises'],
+  ['Almost done...','Finalising your results']
+];
+
+function runLoading(){
+  state.problems=[];
+  document.querySelectorAll('#sc-s2 .chk-card.sel').forEach(function(c){state.problems.push(c.getAttribute('data-v'))});
+  state.pitch=parseInt(document.getElementById('sl-pitch').value);
+  state.conf=parseInt(document.getElementById('sl-conf').value);
+  state.breath=parseInt(document.getElementById('sl-breath').value);
+  computeResults();
+  showOnly('sc-load');
+  var i=0;
+  function nextMsg(){
+    if(i>=loadMsgs.length){
+      showPartial();return;
+    }
+    document.getElementById('load-msg').textContent=loadMsgs[i][0];
+    document.getElementById('load-sub').textContent=loadMsgs[i][1];
+    i++;
+    setTimeout(nextMsg,900);
+  }
+  nextMsg();
+}
+
+function computeResults(){
+  var score=100;
+  if(state.problems.includes('shakes')) score-=12;
+  if(state.problems.includes('pitch')) score-=14;
+  if(state.problems.includes('lyrics')) score-=8;
+  if(state.problems.includes('avoid')) score-=16;
+  if(state.problems.includes('breath')) score-=10;
+  if(state.problems.includes('crack')) score-=10;
+  score-=Math.round((10-state.pitch)*1.5);
+  score-=Math.round((10-state.conf)*2);
+  score-=Math.round((10-state.breath)*1);
+  score=Math.max(18,Math.min(88,score));
+  state.score=score;
+
+  var fearCount=0,pitchCount=0,avoidCount=0,breathCount=0;
+  if(state.problems.includes('shakes')) fearCount++;
+  if(state.problems.includes('lyrics')) fearCount++;
+  if(state.scenario==='alone') fearCount++;
+  if(state.problems.includes('pitch')) pitchCount++;
+  if(state.problems.includes('crack')) pitchCount++;
+  if(state.pitch<=4) pitchCount++;
+  if(state.problems.includes('avoid')) avoidCount++;
+  if(state.scenario==='alone') avoidCount++;
+  if(state.conf<=3) avoidCount++;
+  if(state.problems.includes('breath')) breathCount++;
+  if(state.breath<=4) breathCount++;
+
+  var max=Math.max(fearCount,pitchCount,avoidCount,breathCount);
+  if(avoidCount>=max) state.archetype='silentAvoider';
+  else if(breathCount>=max) state.archetype='closedVoice';
+  else if(pitchCount>=max) state.archetype='pitchFighter';
+  else state.archetype='overthinker';
+
+  // NEW: Projection logic
+  state.projectedScore = Math.min(
+  95,
+  state.score + Math.floor(10 + Math.random() * 10)
+  );
+}
+
+function showPartial(){
+  var a=ARCHETYPES[state.archetype];
+  document.getElementById('p-score').textContent=state.score+'%';
+  document.getElementById('p-arch-icon').innerHTML=a.icon;
+  document.getElementById('p-arch-name').textContent=a.word;
+  document.getElementById('p-arch-tag').textContent=a.tag;
+  var offset=345-Math.round((state.score/100)*345);
+  document.getElementById('score-circle').style.stroke=a.color;
+  document.getElementById('score-circle').style.strokeDashoffset=345;
+  showOnly('sc-partial');
+  setTimeout(function(){document.getElementById('score-circle').style.strokeDashoffset=offset;
+    animateNum('p-score',0,state.score,'%',1200);},300);
+}
+
+function animateNum(id,from,to,suffix,dur){
+  var start=null;
+  function step(ts){
+    if(!start) start=ts;
+    var prog=Math.min((ts-start)/dur,1);
+    var val=Math.round(from+(to-from)*prog);
+    document.getElementById(id).textContent=val+suffix;
+    if(prog<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function goGate(){showOnly('sc-gate')}
+
+function submitEmail(){
+  var em=document.getElementById('g-email').value.trim();
+  if(!em||em.indexOf('@')<0){
+    document.getElementById('g-email').style.borderColor='var(--red)';
+    setTimeout(function(){document.getElementById('g-email').style.borderColor=''},1500);
+    return;
+  }
+  showReport();
+}
+function showReport(){
+  var a=ARCHETYPES[state.archetype];
+  document.getElementById('r-arch-word').textContent=a.word;
+  document.getElementById('r-score-num').textContent=state.score+'%';
+  document.getElementById('r-insight').textContent=a.insight;
+  // 🔥 PROJECTION LOGIC (ADD THIS)
+  if(!state.projectedScore){
+    state.projectedScore = Math.min(
+    95,
+    state.score + Math.floor(10 + Math.random() * 10)
+   );
+  }
+  // UI update
+  var projScoreEl = document.getElementById('proj-score');
+  var projBarEl = document.getElementById('proj-bar');
+
+  if(projScoreEl && projBarEl){
+    projScoreEl.textContent = state.projectedScore + '%';
+
+    setTimeout(function(){
+      projBarEl.style.width = state.projectedScore + '%';
+    }, 500);
+  }
+  var mrow=document.getElementById('r-metrics');
+  mrow.innerHTML='';
+  a.metrics.forEach(function(m){
+    var d=document.createElement('div');d.className='metric-c';
+    d.innerHTML='<div class="metric-v" style="color:'+m.c+'">'+m.v+'</div><div class="metric-l">'+m.l+'</div>';
+    mrow.appendChild(d);
+  });
+
+  var pdays=document.getElementById('r-plan');
+  pdays.innerHTML='';
+  a.plan.forEach(function(p){
+    var d=document.createElement('div');d.className='day-card';
+    d.innerHTML='<div class="day-num" style="background:'+p.col+';color:'+p.tc+'">'+p.d+'</div><div class="day-content"><div class="day-title">'+p.t+'</div><div class="day-desc">'+p.desc+'</div><div class="day-time">'+p.time+'</div></div>';
+    pdays.appendChild(d);
+  });
+
+  var slist=document.getElementById('r-songs');
+  slist.innerHTML='';
+  a.songs.forEach(function(s){
+    var d=document.createElement('div');d.className='song-chip';
+    d.innerHTML='<div class="song-icon" style="background:var(--bg3)">'+s.icon+'</div><div class="song-info"><div class="st">'+s.t+'</div><div class="sa">'+s.a+'</div></div><div class="song-why">'+s.why+'</div>';
+    slist.appendChild(d);
+  });
+
+  showOnly('sc-report');
+  setTimeout(function(){
+    document.getElementById('r-bar-fill').style.width=state.score+'%';
+  },300);
+  // Projection UI update
+  document.getElementById('proj-score').textContent = state.projectedScore + '%';
+
+  setTimeout(function(){
+  document.getElementById('proj-bar').style.width = state.projectedScore + '%';
+  }, 500);
+}
+</script>
